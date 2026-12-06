@@ -6,8 +6,6 @@
         {'columns': ['time_id']}
     ]
 ) }}
-
--- 1 riadok = 1 hodnotenie; pouzivatel sa priradi vo verzii platnej v case hodnotenia
 SELECT
     r.rating_id,
     u.user_key,
