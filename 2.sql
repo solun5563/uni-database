@@ -38,7 +38,7 @@ group by date_trunc('month', order_date) order by date_trunc('month', order_date
 
 
 create index idx_orders_customer_date on orders(customer_id, order_date)
-select c.region, date_trunc('month',order_date ), c.customer_name, o.profit from customers c 
+
 select c.region,
        date_trunc('month', o.order_date) as mesiac,
        c.customer_name,
