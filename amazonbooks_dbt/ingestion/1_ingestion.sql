@@ -56,8 +56,6 @@ TRUNCATE bronze.education_levels;
 TRUNCATE bronze.ratings;
 \COPY bronze.ratings (isbn, user_id, rating, rated_at) FROM 'data/ratings.csv' WITH (FORMAT CSV, HEADER TRUE)
 
--- books.csv ma niekolko riadkov s bajtmi mimo UTF-8, preto sa nacita ako LATIN1
--- (kazdy bajt sa zachova) a spravne sa dekoduje az v modeli stg_books
 TRUNCATE bronze.books;
 \COPY bronze.books (isbn, title, author, release_year, publisher) FROM 'data/books.csv' WITH (FORMAT CSV, HEADER TRUE, ENCODING 'LATIN1')
 
