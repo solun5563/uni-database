@@ -1,5 +1,3 @@
--- SCD Type 2: age, occupation, education_level (historia zo snapshotu snap_users)
--- SCD Type 1: first_name, last_name, gender (vzdy aktualna hodnota)
 WITH versions AS (
     SELECT
         user_id,
@@ -29,7 +27,6 @@ SELECT
     END AS age_group,
     COALESCE(o.name, 'Unknown') AS occupation,
     COALESCE(e.name, 'Unknown') AS education_level,
-    -- prva verzia plati aj pre hodnotenia spred prveho snapshotu
     CASE WHEN v.version_number = 1 THEN TIMESTAMP '1900-01-01' ELSE v.dbt_valid_from END AS valid_from,
     COALESCE(v.dbt_valid_to, TIMESTAMP '9999-12-31') AS valid_to,
     v.dbt_valid_to IS NULL AS is_current
