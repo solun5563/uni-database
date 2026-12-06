@@ -1,4 +1,5 @@
--- SCD Type 0: kalendar sa nemeni
+
+
 SELECT
     TO_CHAR(d, 'YYYYMMDD')::INT AS date_id,
     d AS date,
