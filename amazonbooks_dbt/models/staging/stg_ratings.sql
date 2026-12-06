@@ -1,4 +1,7 @@
--- zdroj nema ID hodnotenia, vytvori sa podla casu, pouzivatela a ISBN
+
+
+
+
 WITH ratings AS (
     SELECT
         TRIM(user_id)::INT AS user_id,
