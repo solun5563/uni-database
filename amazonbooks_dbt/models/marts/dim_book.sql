@@ -1,4 +1,7 @@
--- SCD Type 1: udaje o knihe sa menia len pri opravach, historia sa neuchovava
+
+
+
+
 SELECT
     ROW_NUMBER() OVER (ORDER BY isbn)::INT AS book_key,
     isbn,
