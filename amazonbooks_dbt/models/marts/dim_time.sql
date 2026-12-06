@@ -1,4 +1,3 @@
--- SCD Type 0: cas dna sa nemeni (presnost na minuty, ako v zdrojovych datach)
 SELECT
     (m / 60) * 100 + m % 60 AS time_id,
     MAKE_TIME(m / 60, m % 60, 0) AS rated_time,
