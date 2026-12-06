@@ -1,4 +1,6 @@
--- kazdy pouzivatel musi mat prave jednu aktualnu verziu
+
+
+
 SELECT user_id
 FROM {{ ref('dim_user') }}
 GROUP BY user_id
