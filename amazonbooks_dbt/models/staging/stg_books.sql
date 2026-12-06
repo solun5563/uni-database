@@ -1,8 +1,7 @@
--- 1) dekodovanie z LATIN1 spat na UTF-8
+
 WITH decoded AS (
     SELECT
         {{ clean_isbn('isbn') }} AS isbn,
-        -- '#NAZOV?' je chybova hodnota z Excelu
         CASE WHEN title LIKE '#N_ZOV?' THEN NULL
              ELSE CONVERT_FROM(CONVERT_TO(title, 'LATIN1'), 'UTF8') END AS title,
         CONVERT_FROM(CONVERT_TO(author, 'LATIN1'), 'UTF8') AS author,
@@ -12,7 +11,6 @@ WITH decoded AS (
     WHERE NULLIF(TRIM(isbn), '') IS NOT NULL
 ),
 
--- 2) oprava dvojito zakodovanych znakov
 fixed AS (
     SELECT
         isbn,
@@ -23,7 +21,6 @@ fixed AS (
     FROM decoded
 )
 
--- 3) cistenie textov, pretypovanie roku, jedna kniha na ISBN
 SELECT DISTINCT ON (isbn)
     isbn,
     {{ clean_text('title') }} AS title,
