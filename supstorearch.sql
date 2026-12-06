@@ -1,4 +1,4 @@
--- 1. Tabuľka zákazníkov
+
 CREATE TABLE customers (
     customer_id VARCHAR(20) PRIMARY KEY,
     customer_name VARCHAR(100),
@@ -7,7 +7,7 @@ CREATE TABLE customers (
     region VARCHAR(50)
 );
 
--- 2. Tabuľka produktov
+
 CREATE TABLE products (
     product_id VARCHAR(20) PRIMARY KEY,
     category VARCHAR(50),
@@ -15,7 +15,7 @@ CREATE TABLE products (
     product_name VARCHAR(100)
 );
 
--- 3. Tabuľka objednávok
+
 CREATE TABLE orders (
     order_id VARCHAR(20) PRIMARY KEY,
     customer_id VARCHAR(20) REFERENCES customers(customer_id),
