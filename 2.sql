@@ -37,13 +37,17 @@ select date_trunc('month', order_date)as mesiac, sum(sales) from orders
 group by date_trunc('month', order_date) order by date_trunc('month', order_date) asc
 
 
-create index idx_orders_region_category on orders(customer_id, order_date)
-
+create index idx_orders_customer_date on orders(customer_id, order_date)
 select c.region, date_trunc('month',order_date ), c.customer_name, o.profit from customers c 
+select c.region,
+       date_trunc('month', o.order_date) as mesiac,
+       c.customer_name,
+       sum(o.profit) as total_profit
+from customers c
 join orders o on c.customer_id = o.customer_id
-where c.region = 'West' and date_trunc('month', order_date) >= '2024-01-01' 
-group by c.region, date_trunc('month', order_date), customer_name, o.profit
-
+where c.region = 'West'
+  and o.order_date >= '2024-01-01'
+group by c.region, date_trunc('month', o.order_date), c.customer_name
 
 EXPLAIN ANALYZE
 SELECT *
