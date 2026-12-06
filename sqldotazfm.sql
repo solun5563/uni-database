@@ -1,5 +1,5 @@
 select * from flourmills_sales;
-select sales_rep from flourmills_sales
+select sales_rep from flourmills_sales;
 
 select product_name, total_amount from flourmills_sales where total_amount > (select AVG(total_amount) from flourmills_sales)
 ORDER BY total_amount DESC;
@@ -12,13 +12,13 @@ where product_category = (
     order BY sum(total_amount) DESC
     limit 1
 )
-order by sales_id asc
+order by sales_id asc;
 
 select product_name, total_amount, 
-(select avg(total_amount) from flourmills_sales) as avgs from flourmills_sales
+(select avg(total_amount) from flourmills_sales) as avgs from flourmills_sales;
 
 select product_name, total_amount,
-total_amount/(select sum(total_amount) from flourmills_sales) as priemer from flourmills_sales
+total_amount/(select sum(total_amount) from flourmills_sales) as priemer from flourmills_sales;
 
 SELECT month, monthly_sales
 FROM (
